@@ -3,6 +3,7 @@
 use App\Http\Controllers\Leader\LeaderController;
 use App\Http\Controllers\Leader\LeaderMemberController;
 use App\Http\Controllers\Leader\LeaderSuggestionController;
+use App\Http\Controllers\Leader\CommentController;
 use App\Http\Controllers\Leader\UserController;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\Member\MemberController;
@@ -56,6 +57,11 @@ Route::middleware(LeaderMiddleware::class)->group(function () {
     Route::post('/leader/suggestion/regenerate-all-pdf', [LeaderSuggestionController::class, 'regenerateAllPdf'])->name('leader.suggestion.regenerateAllPdf');
 
     Route::get('/member', [LeaderMemberController::class, 'index'])->name('member');
+
+    Route::get('/leader/comment', [CommentController::class, 'index'])->name('leader.comment.index');
+    Route::post('/leader/comment', [CommentController::class, 'store'])->name('leader.comment.store');
+    Route::put('/leader/comment/{id}', [CommentController::class, 'update'])->name('leader.comment.update');
+    Route::delete('/leader/comment/{id}', [CommentController::class, 'destroy'])->name('leader.comment.destroy');
 });
 
 Route::middleware(MemberMiddleware::class)->group(function () {

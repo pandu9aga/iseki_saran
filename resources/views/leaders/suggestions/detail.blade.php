@@ -129,6 +129,12 @@
                                         {{ $suggestion->acceptance_last_suggestion_formatted }} </span>
                                 </td>
                             </tr>
+                            <tr>
+                                <td colspan="2">Apakah masih saran atau sudah dilaksanakan:
+                                    <span class="text-primary fw-bold">
+                                        {{ $suggestion->Implementation_Status_Suggestion ?? '-' }} </span>
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -315,19 +321,7 @@
                                         <div class="row">
                                             <div class="col-md-3">
                                                 @php
-                                                    $options = [
-                                                        'akan dijadwalkan perbaikannya',
-                                                        'sangat memudahkan pekerjaan',
-                                                        'meningkatkan keselamatan',
-                                                        'meningkatkan kualitas',
-                                                        'lingkungan kerja tambah nyaman',
-                                                        'saran anda ditolak',
-                                                        'saran anda lumayan',
-                                                        'Saran anda bagus. -> Dear Leader tolong di jadwalkan pengerjaanya',
-                                                        'Terkait Hal ini, anda punya saran kek apa?',
-                                                        'Akan baik untuk keselamatan',
-                                                        'Akan baik untuk kualitas',
-                                                    ];
+                                                    $options = \App\Models\Comment::orderBy('id', 'asc')->pluck('text')->toArray();
                                                 @endphp
 
                                                 @foreach ($options as $opt)

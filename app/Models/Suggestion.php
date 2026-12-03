@@ -31,7 +31,8 @@ class Suggestion extends Model
         'Id_User',
         'Acceptance_First_Suggestion',
         'Acceptance_Last_Suggestion',
-        'Hour_Suggestion'
+        'Hour_Suggestion',
+        'Implementation_Status_Suggestion'
     ];
 
     protected $casts = [

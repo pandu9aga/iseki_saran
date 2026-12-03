@@ -43,6 +43,25 @@
                     </div>
 
                     <div class="row mb-2">
+                      <div class="col">
+                        <label for="Improvement_Suggestion" class="form-label">Perbaikan <span class="text-danger">*</span></label>
+                        <textarea id="Improvement_Suggestion" name="Improvement_Suggestion" class="form-control" required></textarea>
+                      </div>
+                    </div>
+
+                    <div class="row mb-2">
+                      <div class="col">
+                        <label class="form-label">Apakah masih saran atau sudah dilaksanakan <span class="text-danger">*</span></label><br>
+                        @foreach(['Masih Saran', 'Sudah Dilaksanakan'] as $implStatus)
+                          <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="Implementation_Status_Suggestion" id="impl_{{ \Illuminate\Support\Str::slug($implStatus, '_') }}" value="{{ $implStatus }}" required>
+                            <label class="form-check-label" for="impl_{{ \Illuminate\Support\Str::slug($implStatus, '_') }}">{{ $implStatus }}</label>
+                          </div>
+                        @endforeach
+                      </div>
+                    </div>
+
+                    <div class="row mb-2">
                         <div class="col">
                             <label for="Hour_Suggestion" class="form-label">Jam Perbaikan (jam)</label>
                             <input type="number" id="Hour_Suggestion" name="Hour_Suggestion" class="form-control" step="any" min="0" placeholder="Contoh: 11 atau 13.5">
@@ -59,6 +78,20 @@
                               </button>
                             </div>
                             <input type="hidden" name="Content_Photos_Suggestion[]" id="photo-path-{{ $i }}">
+                        </div>
+                        @endfor
+                    </div>
+
+                    <div class="row mb-2 d-none" id="improvement-photos-section">
+                        <label class="form-label">Foto Perbaikan</label>
+                        @for($i = 2; $i < 4; $i++)
+                        <div class="col-6 d-flex justify-content-center align-items-center">
+                            <div class="photo-upload" data-index="{{ $i }}">
+                              <button type="button" class="btn btn-light btn-upload p-4">
+                                <i class="material-icons-two-tone" style="font-size:16px;">add</i>
+                              </button>
+                            </div>
+                            <input type="hidden" name="Improvement_Photos_Suggestion[]" id="photo-path-{{ $i }}">
                         </div>
                         @endfor
                     </div>
@@ -218,11 +251,61 @@
 @endsection
 
 @section('script')
-<script src="{{ asset('assets/js/jquery.min.js') }}"></script>
-<script src="{{ asset('assets/js/tui-code-snippet.min.js') }}"></script>
-<script src="{{ asset('assets/js/fabric.min.js') }}"></script>
-<script src="{{ asset('assets/js/tui-color-picker.min.js') }}"></script>
-<script src="{{ asset('assets/js/tui-image-editor.min.js') }}"></script>
+<script src="{{ asset('assets/js/jquery.min.js') }}">document.querySelectorAll('input[name="Implementation_Status_Suggestion"]').forEach(radio => {
+  radio.addEventListener('change', function() {
+    const section = document.getElementById('improvement-photos-section');
+    if (this.value === 'Sudah Dilaksanakan' && this.checked) {
+      section.classList.remove('d-none');
+    } else {
+      section.classList.add('d-none');
+    }
+  });
+});
+</script>
+<script src="{{ asset('assets/js/tui-code-snippet.min.js') }}">document.querySelectorAll('input[name="Implementation_Status_Suggestion"]').forEach(radio => {
+  radio.addEventListener('change', function() {
+    const section = document.getElementById('improvement-photos-section');
+    if (this.value === 'Sudah Dilaksanakan' && this.checked) {
+      section.classList.remove('d-none');
+    } else {
+      section.classList.add('d-none');
+    }
+  });
+});
+</script>
+<script src="{{ asset('assets/js/fabric.min.js') }}">document.querySelectorAll('input[name="Implementation_Status_Suggestion"]').forEach(radio => {
+  radio.addEventListener('change', function() {
+    const section = document.getElementById('improvement-photos-section');
+    if (this.value === 'Sudah Dilaksanakan' && this.checked) {
+      section.classList.remove('d-none');
+    } else {
+      section.classList.add('d-none');
+    }
+  });
+});
+</script>
+<script src="{{ asset('assets/js/tui-color-picker.min.js') }}">document.querySelectorAll('input[name="Implementation_Status_Suggestion"]').forEach(radio => {
+  radio.addEventListener('change', function() {
+    const section = document.getElementById('improvement-photos-section');
+    if (this.value === 'Sudah Dilaksanakan' && this.checked) {
+      section.classList.remove('d-none');
+    } else {
+      section.classList.add('d-none');
+    }
+  });
+});
+</script>
+<script src="{{ asset('assets/js/tui-image-editor.min.js') }}">document.querySelectorAll('input[name="Implementation_Status_Suggestion"]').forEach(radio => {
+  radio.addEventListener('change', function() {
+    const section = document.getElementById('improvement-photos-section');
+    if (this.value === 'Sudah Dilaksanakan' && this.checked) {
+      section.classList.remove('d-none');
+    } else {
+      section.classList.add('d-none');
+    }
+  });
+});
+</script>
 
 <script>
 let tuiEditor = null;
@@ -552,6 +635,16 @@ function blobToDataURL(blob) {
   });
 }
 
+document.querySelectorAll('input[name="Implementation_Status_Suggestion"]').forEach(radio => {
+  radio.addEventListener('change', function() {
+    const section = document.getElementById('improvement-photos-section');
+    if (this.value === 'Sudah Dilaksanakan' && this.checked) {
+      section.classList.remove('d-none');
+    } else {
+      section.classList.add('d-none');
+    }
+  });
+});
 </script>
 
 @endsection

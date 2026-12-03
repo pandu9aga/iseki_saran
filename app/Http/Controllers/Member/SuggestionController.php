@@ -31,7 +31,10 @@ class SuggestionController extends Controller
             'Team_Suggestion' => 'required',
             'Theme_Suggestion' => 'required',
             'Content_Suggestion' => 'required',
+            'Improvement_Suggestion' => 'required',
+            'Implementation_Status_Suggestion' => 'required|in:Masih Saran,Sudah Dilaksanakan',
             'Content_Photos_Suggestion' => 'nullable|array',
+            'Improvement_Photos_Suggestion' => 'nullable|array',
         ]);
 
         // === Proses gambar (base64 array) ===
@@ -59,13 +62,39 @@ class SuggestionController extends Controller
             }
         }
 
+        // === Proses gambar perbaikan (base64 array) ===
+        $savedImprovementPhotos = [];
+
+        if ($request->Implementation_Status_Suggestion === 'Sudah Dilaksanakan' && $request->has('Improvement_Photos_Suggestion')) {
+            foreach ($request->Improvement_Photos_Suggestion as $i => $base64) {
+                if (!$base64) continue;
+
+                $data = preg_replace('/^data:image\/\w+;base64,/', '', $base64);
+                $data = str_replace(' ', '+', $data);
+                $binary = base64_decode($data);
+
+                $filename = ImageResizeService::resizeAndSave(
+                    $binary,
+                    public_path('uploads/improvements'),
+                    time() . '_' . $i . '_' . uniqid() . '.jpg',
+                    1000,
+                    82
+                );
+
+                $savedImprovementPhotos[] = $filename;
+            }
+        }
+
         // === Simpan data utama ===
         $suggestion = Suggestion::create([
             'Id_Member' => $request->Id_Member,
             'Team_Suggestion' => $request->Team_Suggestion,
             'Theme_Suggestion' => $request->Theme_Suggestion,
             'Content_Suggestion' => $request->Content_Suggestion,
+            'Improvement_Suggestion' => $request->Improvement_Suggestion,
+            'Implementation_Status_Suggestion' => $request->Implementation_Status_Suggestion,
             'Content_Photos_Suggestion' => json_encode($savedPhotos),
+            'Improvement_Photos_Suggestion' => json_encode($savedImprovementPhotos),
             'Date_First_Suggestion' => Carbon::today(),
             'Status_Suggestion' => 0,
             'Hour_Suggestion' => $request->Hour_Suggestion,
@@ -325,7 +354,7 @@ class SuggestionController extends Controller
             'Improvement_Photos_Suggestion','Score_A_Suggestion',
             'Score_B_Suggestion','Comment_Suggestion','Id_User',
             'Acceptance_First_Suggestion','Acceptance_Last_Suggestion',
-            'Hour_Suggestion'
+            'Hour_Suggestion','Implementation_Status_Suggestion'
         ])) {
             return response()->json(['success' => false, 'message' => 'Kolom tidak valid.']);
         }

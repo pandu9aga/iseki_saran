@@ -125,6 +125,12 @@
                             <span class="pc-mtext">Member</span>
                         </a>
                     </li>
+                    <li class="pc-item {{ $page === 'comment' ? 'active' : '' }}">
+                        <a href="{{ route('leader.comment.index') }}" class="pc-link">
+                            <span class="pc-micon"><i class="ph ph-chat-text"></i></span>
+                            <span class="pc-mtext">Komentar</span>
+                        </a>
+                    </li>
 
                     <li class="pc-item pc-caption">
                         <label>User</label>

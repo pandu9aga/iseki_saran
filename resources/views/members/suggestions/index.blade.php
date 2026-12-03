@@ -57,6 +57,15 @@
 								<span class="text-primary fw-bold">{{ $suggestion->acceptance_last_suggestion_formatted }}</span>
 							</td>
 						</tr>
+						<tr>
+							<td colspan="2">Apakah masih saran atau sudah dilaksanakan:
+								<span id="value-Implementation_Status_Suggestion" class="text-primary fw-bold">{{ $suggestion->Implementation_Status_Suggestion ?? '-' }}</span>
+								<button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+									data-bs-target="#modalImplementationStatus">
+									<i class="material-icons-two-tone" style="font-size:16px;">edit</i>
+								</button>
+							</td>
+						</tr>
 					</tbody>
 				</table>
 			</div>
@@ -302,6 +311,34 @@
     </div>
 </div>
 
+{{-- Modal Implementation Status --}}
+<div class="modal fade" id="modalImplementationStatus" tabindex="-1">
+    <div class="modal-dialog">
+        <form class="ajaxUpdateForm" data-field="Implementation_Status_Suggestion">
+            @csrf
+            <div class="modal-content">
+                <div class="modal-header bg-primary">
+                    <h5 class="modal-title text-white">Edit Status Pelaksanaan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="value" id="edit_impl_saran" value="Masih Saran" {{ $suggestion->Implementation_Status_Suggestion == 'Masih Saran' ? 'checked' : '' }} required>
+                        <label class="form-check-label" for="edit_impl_saran">Masih Saran</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="value" id="edit_impl_sudah" value="Sudah Dilaksanakan" {{ $suggestion->Implementation_Status_Suggestion == 'Sudah Dilaksanakan' ? 'checked' : '' }} required>
+                        <label class="form-check-label" for="edit_impl_sudah">Sudah Dilaksanakan</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
 {{-- Modal Content (Textarea) --}}
 <div class="modal fade" id="modalContent" tabindex="-1">
     <div class="modal-dialog">
@@ -534,7 +571,8 @@
             e.preventDefault();
             let form = $(this);
             let field = form.data('field');
-            let value = form.find('[name="value"]').val();
+            let input = form.find('[name="value"]');
+            let value = input.is(':radio') ? input.filter(':checked').val() : input.val();
 
             $.ajax({
                 url: "{{ route('suggestion.updateField', $suggestion->Id_Suggestion) }}",
